@@ -1,7 +1,8 @@
-package lab07;
+package lab08;
 
+import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
-import java.util.TreeSet;
 
 public class Faculty {
     private final String name;
@@ -12,7 +13,7 @@ public class Faculty {
             throw new IllegalArgumentException("Назва факультету не може бути порожньою!");
         }
         this.name = name;
-        this.students = new TreeSet<>();
+        this.students = new HashSet<>();
     }
 
     public String getName() {
@@ -28,6 +29,18 @@ public class Faculty {
             throw new NullPointerException("Студент не може бути null!");
         }
         students.add(student);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Faculty faculty)) return false;
+        return Objects.equals(name, faculty.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
     }
 
     @Override

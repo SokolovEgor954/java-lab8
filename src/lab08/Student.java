@@ -1,8 +1,8 @@
-package lab07;
+package lab08;
 
 import java.util.Objects;
 
-public class Student implements Comparable<Student> {
+public class Student {
     private final String firstName;
     private final String lastName;
     private final String recordBookNumber;
@@ -48,24 +48,6 @@ public class Student implements Comparable<Student> {
         this.averageGrade = averageGrade;
     }
 
-    @Override
-    public int compareTo(Student other){
-        if (other == null){
-            throw new NullPointerException("Неможливо порівняти студента з null");
-        }
-
-        int lastNameCompare = this.lastName.compareTo(other.lastName);
-        if (lastNameCompare != 0) {
-            return lastNameCompare;
-        }
-
-        int firstNameCompare = this.firstName.compareTo(other.firstName);
-        if (firstNameCompare != 0) {
-            return firstNameCompare;
-        }
-        return this.recordBookNumber.compareTo(other.recordBookNumber);
-
-    }
 
     @Override
     public boolean equals(Object o) {

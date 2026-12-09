@@ -1,5 +1,6 @@
-package lab07;
+package lab08;
 
+import java.util.Map;
 import java.util.Set;
 
 public class Main {
@@ -22,6 +23,7 @@ public class Main {
         kpi.addFaculty(fiot);
         kpi.addFaculty(ipsa);
         kpi.addFaculty(fpm);
+        kpi.addFaculty(new Faculty("ФІОТ"));
 
         System.out.println("Інститут " + kpi.getName());
         System.out.println("1. Загальна кількість студентів: " + kpi.getTotalStudentsCount());
@@ -31,6 +33,12 @@ public class Main {
         Set<Student> topStudents = kpi.getExcellentStudents();
         for (Student s : topStudents) {
             System.out.println(" - " + s);
+        }
+
+        System.out.println("4. Середній бал по факультетах (HashMap):");
+        Map<String, Double> averageByFaculty = kpi.getAverageGradeByFaculty();
+        for (Map.Entry<String, Double> entry : averageByFaculty.entrySet()) {
+            System.out.println(" - " + entry.getKey() + ": " + entry.getValue());
         }
 
         System.out.println("\nПеревірка виняткових випадків:");

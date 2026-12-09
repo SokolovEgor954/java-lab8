@@ -1,9 +1,10 @@
-package lab07;
+package lab08;
 
-import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.Set;
-import java.util.TreeSet;
 
 public class Institute {
     private final String name;
@@ -14,8 +15,7 @@ public class Institute {
             throw new IllegalArgumentException("Назва інституту не може бути порожньою!");
         }
         this.name = name;
-        Comparator<Faculty> facultyByNameComparator = Comparator.comparing(Faculty::getName);
-        this.faculties = new TreeSet<>(facultyByNameComparator);
+        this.faculties = new HashSet<>();
     }
 
     public String getName() {
@@ -64,7 +64,7 @@ public class Institute {
     }
 
     public Set<Student> getExcellentStudents() {
-        Set<Student> result = new TreeSet<>();
+        Set<Student> result = new HashSet<>();
         for (Faculty faculty : faculties) {
             for (Student student : faculty.getStudents()) {
                 double grade = student.getAverageGrade();
@@ -74,5 +74,24 @@ public class Institute {
             }
         }
         return result;
+    }
+
+    public Map<String, Double> getAverageGradeByFaculty() {
+        Map<String, Double> averageGrades = new HashMap<>();
+        for (Faculty faculty : faculties) {
+            Set<Student> facultyStudents = faculty.getStudents();
+            if (facultyStudents.isEmpty()) {
+                averageGrades.put(faculty.getName(), 0.0);
+                continue;
+            }
+
+            double sum = 0.0;
+            for (Student student : facultyStudents) {
+                sum += student.getAverageGrade();
+            }
+            double average = Math.round((sum / facultyStudents.size()) * 100.0) / 100.0;
+            averageGrades.put(faculty.getName(), average);
+        }
+        return averageGrades;
     }
 }
