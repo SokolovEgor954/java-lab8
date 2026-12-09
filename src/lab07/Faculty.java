@@ -1,25 +1,25 @@
-package lab06;
+package lab07;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class Faculty {
     private final String name;
-    private final List<Student> students;
+    private final Set<Student> students;
 
     public Faculty(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Назва факультету не може бути порожньою!");
         }
         this.name = name;
-        this.students = new ArrayList<>();
+        this.students = new TreeSet<>();
     }
 
     public String getName() {
         return name;
     }
 
-    public List<Student> getStudents() {
+    public Set<Student> getStudents() {
         return students;
     }
 

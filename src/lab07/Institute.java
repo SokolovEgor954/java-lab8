@@ -1,26 +1,28 @@
-package lab06;
+package lab07;
 
-import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Iterator;
-import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class Institute {
     private final String name;
-    private final List<Faculty> faculties;
+    private final Set<Faculty> faculties;
 
     public Institute(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Назва інституту не може бути порожньою!");
         }
         this.name = name;
-        this.faculties = new ArrayList<>();
+        Comparator<Faculty> facultyByNameComparator = Comparator.comparing(Faculty::getName);
+        this.faculties = new TreeSet<>(facultyByNameComparator);
     }
 
     public String getName() {
         return name;
     }
 
-    public List<Faculty> getFaculties() {
+    public Set<Faculty> getFaculties() {
         return faculties;
     }
 
@@ -61,8 +63,8 @@ public class Institute {
         return largestFaculty;
     }
 
-    public List<Student> getExcellentStudents() {
-        List<Student> result = new ArrayList<>();
+    public Set<Student> getExcellentStudents() {
+        Set<Student> result = new TreeSet<>();
         for (Faculty faculty : faculties) {
             for (Student student : faculty.getStudents()) {
                 double grade = student.getAverageGrade();

@@ -1,6 +1,6 @@
-package lab06;
+package lab07;
 
-import java.util.List;
+import java.util.Set;
 
 public class Main {
     public static void main(String[] args) {
@@ -10,6 +10,7 @@ public class Main {
         fiot.addStudent(new Student("Єгор", "Соколов", "ІА-6101", 95.5));
         fiot.addStudent(new Student("Олена", "Коваленко", "ІА-6204", 88.0));
         fiot.addStudent(new Student("Максим", "Бондаренко", "ІА-6321", 99.0));
+        fiot.addStudent(new Student("Єгор", "Соколов", "ІА-6101", 95.5));
 
         Faculty ipsa = new Faculty("ІПСА");
         ipsa.addStudent(new Student("Анна", "Мельник", "ОМ-6201", 95.0));
@@ -27,7 +28,7 @@ public class Main {
         System.out.println("2. Найбільший факультет: " + kpi.getLargestFaculty());
 
         System.out.println("3. Студенти з середнім балом 95...100:");
-        List<Student> topStudents = kpi.getExcellentStudents();
+        Set<Student> topStudents = kpi.getExcellentStudents();
         for (Student s : topStudents) {
             System.out.println(" - " + s);
         }

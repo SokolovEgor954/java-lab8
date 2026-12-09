@@ -1,6 +1,8 @@
-package lab06;
+package lab07;
 
-public class Student {
+import java.util.Objects;
+
+public class Student implements Comparable<Student> {
     private final String firstName;
     private final String lastName;
     private final String recordBookNumber;
@@ -44,6 +46,39 @@ public class Student {
             throw new IllegalArgumentException("Середній бал має бути в межах від 0 до 100!");
         }
         this.averageGrade = averageGrade;
+    }
+
+    @Override
+    public int compareTo(Student other){
+        if (other == null){
+            throw new NullPointerException("Неможливо порівняти студента з null");
+        }
+
+        int lastNameCompare = this.lastName.compareTo(other.lastName);
+        if (lastNameCompare != 0) {
+            return lastNameCompare;
+        }
+
+        int firstNameCompare = this.firstName.compareTo(other.firstName);
+        if (firstNameCompare != 0) {
+            return firstNameCompare;
+        }
+        return this.recordBookNumber.compareTo(other.recordBookNumber);
+
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Student student)) return false;
+        return Objects.equals(firstName, student.firstName)
+                && Objects.equals(lastName, student.lastName)
+                && Objects.equals(recordBookNumber, student.recordBookNumber);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(firstName, lastName, recordBookNumber);
     }
 
     @Override
